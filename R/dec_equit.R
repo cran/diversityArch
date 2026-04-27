@@ -2,8 +2,8 @@
 #'
 #' @description Computes equitability and its decomposition
 #'
-#' @param x Vector of dimension S (spicies) with the numbers of observed individuals in each spicy. NA values are allowed. 0 values are converted to NA.
-#' @param groups Vector of dimension S of factors indicating the groups.
+#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
+#' @param groups Vector of dimension S of factors indicating the group of each species.
 #'
 #' @return
 #' \itemize{

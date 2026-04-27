@@ -2,17 +2,17 @@
 #'
 #' @description Computes Shannon diversity and its decomposition
 #'
-#' @param x Vector of dimension S (spicies) with the numbers of observed individuals in each spicy. NA values are allowed. 0 values are converted to NA.
-#' @param gx Vector of dimension S of factors indicating the groups. G groups.
+#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
+#' @param gx Vector of dimension S of factors indicating the group of each species. G groups.
 #' @param f Vector of dimension G with the number (>0) of fragments in each group
-#' @param gf Vector of dimension G of factors indicating the groups of f.
+#' @param gf Vector of dimension G of factors indicating the groups to which the fragments "f" belong.
 #'
 #' @return
 #' \itemize{
 #'   \item \code{shannon}: Shannon's total Entropy.
 #'   \item \code{within}: Within groups entropy.
 #'   \item \code{between}: Between groups entropy.
-#'   \item \code{groups}: A data frame with information about each group: relative frequency, internal entropy and number of spicies.
+#'   \item \code{groups}: A data frame with information about each group: relative frequency, internal entropy and number of species.
 #' }
 #'
 #' @seealso \link{shannon}
@@ -47,10 +47,10 @@ shannon_frag <- function(x, gx, f, gf){
   d <- dec_shannon(xx$x, xx$gx)
   g <- d$groups
   l <- levels(xx[,2])
-  m <- length(l)
-  y <- numeric(m)
-  Hg <- numeric(m)
-  for (i in 1:m){
+  k <- length(l)
+  y <- numeric(k)
+  Hg <- numeric(k)
+  for (i in 1:k){
     y[i] <- as.numeric(sum(xx[xx[,2]==l[i],1]) + f[gf==l[i]])
     Hg[i] <- g[g[,1]==l[i],3]
   }

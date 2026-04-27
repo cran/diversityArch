@@ -2,7 +2,7 @@
 #'
 #' @description Computes Simpson's evenness index.
 #'
-#' @param x Vector of dimension S (spicies) with the numbers of observed individuals in each spicy. NA values are allowed. 0 values are converted to NA.
+#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
 #'
 #' @return Simpson's evenness index.
 #'

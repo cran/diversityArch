@@ -1,8 +1,8 @@
 #' @title Evenness index
 #'
-#' @description Modification of Simpson's evenness index to be restricted between 0 an 1
+#' @description Modification of Simpson's evenness index to be restricted between 0 an 1.
 #'
-#' @param x Vector of dimension S (spicies) with the numbers of observed individuals in each spicy. NA values are allowed. 0 values are converted to NA.
+#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
 #'
 #' @return Evenness index.
 #'

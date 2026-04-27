@@ -7,13 +7,13 @@
 evenness(x)
 }
 \arguments{
-\item{x}{Vector of dimension S (spicies) with the numbers of observed individuals in each spicy. NA values are allowed. 0 values are converted to NA.}
+\item{x}{Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.}
 }
 \value{
 Evenness index.
 }
 \description{
-Modification of Simpson's evenness index to be restricted between 0 an 1
+Modification of Simpson's evenness index to be restricted between 0 an 1.
 }
 \examples{
 data(Qesem_s)
@@ -21,7 +21,7 @@ evenness(Qesem_s$HU)
 
 }
 \references{
-"Arnaud Barat, Andreu Sansó, Maite Arilla-Osuna, Ruth Blasco, Iñaki Pérez-Fernández, Gabriel Cifuentes-Alcobenda, Rubén Llorente, Daniel Vivar-Ríos, Ella Assaf, Ran Barkai, Avi Gopher, & Jordi Rosell-Ardèvol (2025): Quantifying Diversity through Entropy Decomposition. Insights into Hominin Occupation and Carcass Processing  at Qesem cave"
+"Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
 }
 \seealso{
 \link{simpson_E}
