@@ -1,3 +1,12 @@
+# diversityArch 0.3.0
+
+### Bootstrap confidence intervals added
+
+* Bootstrap confidence intervals added for Shannon's diversity index with fragmentary evidence.
+
+### Minor bugs fixed
+
+
 # diversityArch 0.2.0
 
 ### Bootstrap confidence intervals added

@@ -18,8 +18,7 @@ bs(x, ind = "shannon", B = 1000, cl = 0.95)
 \value{
 \itemize{
   \item \code{s}: Boostrap standard error.
-  \item \code{low}: Lower limit of the confidence interval.
-  \item \code{up}: Upper limit of the confidence interval.
+  \item \code{ci}: Confidence interval.
 }
 }
 \description{
@@ -32,4 +31,7 @@ bs(Qesem_s$HU)
 }
 \references{
 "Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
+}
+\seealso{
+\link{shannon}, \link{dec_shannon}, \link{dominance}, \link{equitability}, \link{evenness}, \link{margalef}, \link{menhinick}, \link{simpson_D}, \link{simpson_E}
 }

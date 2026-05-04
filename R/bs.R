@@ -10,9 +10,10 @@
 #' @return
 #' \itemize{
 #'   \item \code{s}: Boostrap standard error.
-#'   \item \code{low}: Lower limit of the confidence interval.
-#'   \item \code{up}: Upper limit of the confidence interval.
+#'   \item \code{ci}: Confidence interval.
 #' }
+#'
+#' @seealso \link{shannon}, \link{dec_shannon}, \link{dominance}, \link{equitability}, \link{evenness}, \link{margalef}, \link{menhinick}, \link{simpson_D}, \link{simpson_E}
 #'
 #' @references
 #' "Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
@@ -23,13 +24,15 @@
 #'
 #' @export
 bs <- function(x, ind = "shannon", B = 1000, cl = 0.95){
-  x <- check_x(x)
+
+    x <- check_x(x)
   stopifnot(is.numeric(B),
             B==round(B),
             cl>0 & cl<1,
             ind %in% c("shannon", "simpson_E", "simpson_D", "menhinick",
                        "margalef", "evenness", "equitability", "dominance")
             )
+
   n <- sum(x)
   p <- x/n
   m <- length(x)
@@ -48,10 +51,9 @@ bs <- function(x, ind = "shannon", B = 1000, cl = 0.95){
                    dominance = dominance(xb)
                    )
   }
-  q <- stats::quantile(y, probs = sort(c(1-cl, cl)))
-  return(list(s = stats::sd(y),
-              low = as.numeric(q[1]),
-              up = as.numeric(q[2])
-              )
-         )
+
+  alpha <- 1-cl
+  q <- unname(stats::quantile(y, probs = sort(c(alpha/2, 1-alpha/2))))
+
+  return(list(s = stats::sd(y), ci = q)          )
 }

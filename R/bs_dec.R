@@ -1,20 +1,19 @@
-#' @title Bootstrap estimates of the decomposed diversity indices
+#' @title Bootstrap estimates of the decomposed Shannon's diversity index
 #'
-#' @description Computes bootstrap confidence intervals of the decomposed diversity indices
+#' @description Computes bootstrap confidence intervals of the Shannon's diversity index
 #'
 #' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
 #' @param groups Vector of dimension S of factors indicating the groups of each species.
-#' @param ind Index to be computed. The default value is "shannon". The other possible value is "equitability".
 #' @param B Number of bootstrap samples. The default is 1000.
 #' @param cl Confidence level. A value between 0 and 1. The default is 0.95.
 #'
 #' @return
 #' \itemize{
-#'   \item \code{bt_low}: Lower limit of the confidence interval for "between groups".
-#'   \item \code{bt_up}: Upper limit of the confidence interval for "between groups".
-#'   \item \code{wt_low}: Lower limit of the confidence interval for "within groups".
-#'   \item \code{bt_up}: Upper limit of the confidence interval for "within groups".
+#'   \item \code{ci_bt}: Confidence interval for "between groups".
+#'   \item \code{ci_wt}: Confidence interval for "within groups".
 #' }
+#'
+#' @seealso \link{shannon}, \link{dec_shannon}
 #'
 #' @references
 #' "Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
@@ -24,52 +23,64 @@
 #' bs_dec(Qesem_s$HU, Qesem_s$Group)
 #'
 #' @export
-bs_dec <- function(x, groups, ind = "shannon", B = 1000, cl = 0.95){
+bs_dec <- function(x, groups, B = 1000, cl = 0.95){
   stopifnot(is.numeric(B),
             B==round(B),
             cl>0 & cl<1,
-            ind %in% c("shannon", "equitability"),
-            length(x)==length(as.character(groups)),
-            is.factor(groups)
+            length(x)==length(as.character(groups))
             )
-  x <- ifelse(x==0, NA, x)
-  xx <- na.omit(data.frame(x, groups))
-  stopifnot(
-    is.numeric(xx$x),
-    all(xx$x > 0),
-    isTRUE(all.equal(xx$x, round(xx$x)))
-    )
-  n <- sum(xx$x)
-  m <- nrow(xx)
-  for (i in 1:m){
-    if (i==1) y <- data.frame(S=rep(i, xx$x[i]),
-                              G=rep(xx$groups[i], xx$x[i]))
-    else y <- rbind(y, data.frame(S=rep(i, xx$x[i]),
-                                  G=rep(xx$groups[i], xx$x[i])))
-  }
-  res <- data.frame(bt=rep(NA, B), wt=rep(NA, B))
-  for (i in 1:B){
-    s <- sample(1:n, n, replace = T)
-    yb <- y[s,]
-    tab <- table(yb$S)
-    if (ind=="shannon"){
-      d <- dec_shannon(as.vector(tab), xx$groups[as.numeric(names(tab))])
-      res$bt[i] <- d$between
-      res$wt[i] <- d$within
-    } else {
-      d <- dec_equit(as.vector(tab), xx$groups[as.numeric(names(tab))])
-      res$bt[i] <- d$between
-      res$wt[i] <- d$within
+  groups <- as.factor(groups)
+  ok <- !is.na(x) & x > 0 & !is.na(groups)
+  x <- x[ok]
+  groups <- droplevels(groups[ok])
+
+  N <- sum(x)
+  p <- x / N
+
+  decomp_once <- function(counts, groups) {
+    ok <- !is.na(counts) & counts > 0 & !is.na(groups)
+    counts <- counts[ok]
+    groups <- droplevels(groups[ok])
+
+    p <- counts / sum(counts)
+    P <- tapply(p, groups, sum)
+
+    # between-group component
+    bt <- -sum(P[P > 0] * log(P[P > 0]))
+
+    # within-group component
+    wt <- 0
+    levs <- names(P)
+    for (lv in levs) {
+      idx <- groups == lv
+      Pg <- P[lv]
+      if (Pg > 0) {
+        q <- p[idx] / Pg
+        wt <- wt - Pg * sum(q[q > 0] * log(q[q > 0]))
+      }
     }
+
+    c(bt, wt)
   }
-  q_bt <- stats::quantile(res$bt, probs = sort(c(1-cl, cl)))
-  q_wt <- stats::quantile(res$wt, probs = sort(c(1-cl, cl)))
-  return(list(bt_low = as.numeric(q_bt[1]),
-              bt_up = as.numeric(q_bt[2]),
-              wt_low = as.numeric(q_wt[1]),
-              wt_up = as.numeric(q_wt[2])
+
+  res <- matrix(NA_real_, nrow = 2, ncol = B)
+  rownames(res) <- c("bt", "wt")
+
+  # bootstrap replications
+  for (b in seq_len(B)) {
+    counts_b <- as.vector(stats::rmultinom(1, size = N, prob = p))
+    res[, b] <- decomp_once(counts_b, groups)
+  }
+
+  bt_valid <- res["bt", is.finite(res["bt", ])]
+  wt_valid <- res["wt", is.finite(res["wt", ])]
+
+  alpha <- 1 - cl
+  probs <- sort(c(alpha / 2, 1 - alpha / 2))
+
+  return(list(ci_bt = unname(stats::quantile(bt_valid, probs = probs, na.rm = TRUE)),
+              ci_wt = unname(stats::quantile(wt_valid, probs = probs, na.rm = TRUE))
               )
          )
-
 }
 

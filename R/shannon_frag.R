@@ -33,7 +33,7 @@ shannon_frag <- function(x, gx, f, gf){
             is.factor(gx),
             is.factor(gf),
             is.numeric(f),
-            all(f > 0),
+            all(f >= 0),
             isTRUE(all.equal(f, round(f)))
   )
   x <- ifelse(x==0, NA, x)
