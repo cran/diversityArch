@@ -7,15 +7,12 @@
 check_x(x)
 }
 \arguments{
-\item{x}{Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.}
+\item{x}{Vector of dimension S (number of species) with the number of individuals observed in each species, or the distribution frequencies of species. NA values are allowed.}
 }
 \value{
 x without NA or 0 values
 }
 \description{
 Checks if x is a proper input
-}
-\references{
-"Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
 }
 \keyword{internal}

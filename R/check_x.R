@@ -2,12 +2,9 @@
 #'
 #' @description Checks if x is a proper input
 #'
-#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
+#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species, or the distribution frequencies of species. NA values are allowed.
 #'
 #' @return x without NA or 0 values
-#'
-#' @references
-#' "Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
 #'
 #' @keywords internal
 check_x  <- function(x){
@@ -15,9 +12,7 @@ check_x  <- function(x){
   stopifnot(is.numeric(x))
   x <- ifelse(x==0, NA, x)
   x <- stats::na.omit(x)
-  stopifnot(
-    all(x >0),
-    isTRUE(all.equal(x, round(x)))
-  )
+  stopifnot(all(x >0))
+  if (sum(x) !=1)  stopifnot(isTRUE(all.equal(x, round(x))))
   return(x)
 }

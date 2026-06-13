@@ -2,7 +2,7 @@
 #'
 #' @description Computes bootstrap confidence intervals of the Shannon's diversity index
 #'
-#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed. 0 values are converted to NA.
+#' @param x Vector of dimension S (number of species) with the number of individuals observed in each species. NA values are allowed.
 #' @param groups Vector of dimension S of factors indicating the groups of each species.
 #' @param B Number of bootstrap samples. The default is 1000.
 #' @param cl Confidence level. A value between 0 and 1. The default is 0.95.
@@ -16,7 +16,7 @@
 #' @seealso \link{shannon}, \link{dec_shannon}
 #'
 #' @references
-#' "Quantifying Diversity through Entropy Decomposition: Insights into Hominin Occupation and Carcass Processing at Qesem cave"
+#' Arnaud Barat, Andreu Sansó, Maite Arilla-Osuna, Ruth Blasco, Iñaki Pérez-Fernández, Gabriel Cifuentes-Alcobenda, Rubén Llorente, Daniel Vivar-Ríos, Ella Assaf, Ran Barkai, Avi Gopher, & Jordi Rosell-Ardèvol (2026) <doi:10.1007/s10816-026-09802-3>.
 #'
 #' @examples
 #' data(Qesem_s)
@@ -34,8 +34,8 @@ bs_dec <- function(x, groups, B = 1000, cl = 0.95){
   x <- x[ok]
   groups <- droplevels(groups[ok])
 
-  N <- sum(x)
-  p <- x / N
+  n <- sum(x)
+  p <- x / n
 
   decomp_once <- function(counts, groups) {
     ok <- !is.na(counts) & counts > 0 & !is.na(groups)
@@ -68,7 +68,7 @@ bs_dec <- function(x, groups, B = 1000, cl = 0.95){
 
   # bootstrap replications
   for (b in seq_len(B)) {
-    counts_b <- as.vector(stats::rmultinom(1, size = N, prob = p))
+    counts_b <- as.vector(stats::rmultinom(1, size = n, prob = p))
     res[, b] <- decomp_once(counts_b, groups)
   }
 

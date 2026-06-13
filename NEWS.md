@@ -1,3 +1,14 @@
+# diversityArch 0.4.0
+
+### Reference article updated
+
+* The reference to the published article has been updated.
+
+### Distribution of frequencies are allowed
+
+* Distribution of frequencies of species are allowed as input for the functions computing the indices.
+
+
 # diversityArch 0.3.0
 
 ### Bootstrap confidence intervals added
